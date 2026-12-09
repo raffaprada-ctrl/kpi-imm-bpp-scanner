@@ -2,260 +2,352 @@
 <html lang="id">
 <head>
   <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
   <meta name="theme-color" content="#173b70">
-  <title>Scanner QR | KPI IMM BPP</title>
+  <title>Scanner QR KPI IMM BPP</title>
   <script src="https://unpkg.com/html5-qrcode@2.3.8/html5-qrcode.min.js"></script>
   <style>
     * { box-sizing: border-box; }
     body {
-      margin: 0; min-height: 100vh; padding: 20px;
-      font-family: Arial, sans-serif; color: #263247;
-      background: #f3f5f9; display: flex; justify-content: center;
+      margin: 0;
+      min-height: 100vh;
+      padding: 20px;
+      color: #263247;
+      background: #f3f5f9;
+      font-family: Arial, sans-serif;
     }
-    .app { width: 100%; max-width: 560px; }
+    .wrap { width: 100%; max-width: 720px; margin: 0 auto; }
     .header {
-      background: #173b70; color: white; padding: 22px;
-      border-radius: 16px 16px 0 0;
+      color: #fff;
+      background: #173b70;
+      border-radius: 16px;
+      padding: 22px;
+      box-shadow: 0 6px 20px #173b7020;
     }
-    .header h1 { margin: 0 0 6px; font-size: 21px; }
-    .header p { margin: 0; font-size: 13px; opacity: .9; }
+    .header h1 { margin: 0 0 7px; font-size: 23px; }
+    .header p { margin: 0; line-height: 1.5; opacity: .9; }
     .panel {
-      background: white; padding: 20px; border-radius: 0 0 16px 16px;
-      box-shadow: 0 8px 24px rgba(20,40,70,.08);
+      margin-top: 18px;
+      padding: 20px;
+      background: #fff;
+      border: 1px solid #e5e9f0;
+      border-radius: 14px;
+      box-shadow: 0 2px 10px #0000000b;
+    }
+    .info {
+      padding: 13px 14px;
+      margin: 0 0 16px;
+      border-radius: 9px;
+      background: #edf2f8;
+      line-height: 1.55;
+      font-size: 14px;
     }
     #reader {
-      width: 100%; overflow: hidden; border: 1px solid #dce3ed;
-      border-radius: 12px; background: #101828; min-height: 220px;
+      width: 100%;
+      max-width: 520px;
+      margin: 14px auto;
+      overflow: hidden;
+      border-radius: 12px;
     }
-    #reader video { object-fit: cover !important; }
-    .status {
-      margin: 14px 0; padding: 12px; border-radius: 10px;
-      background: #eef3f9; color: #34445c; font-size: 14px; line-height: 1.5;
+    .controls { display: flex; flex-wrap: wrap; justify-content: center; gap: 9px; }
+    button, select {
+      min-height: 44px;
+      padding: 10px 15px;
+      border: 0;
+      border-radius: 8px;
+      font-weight: 700;
+      font-size: 14px;
+    }
+    button { color: #fff; background: #173b70; cursor: pointer; }
+    button.secondary { color: #173b70; background: #e9eef6; }
+    button.danger { background: #b42318; }
+    button:disabled { opacity: .55; cursor: not-allowed; }
+    select {
+      width: 100%;
+      margin: 8px 0 12px;
+      border: 1px solid #ccd4df;
+      background: #fff;
+      color: #263247;
+    }
+    #status {
+      margin-top: 15px;
+      padding: 13px;
+      border-radius: 9px;
+      background: #edf2f8;
+      line-height: 1.55;
       overflow-wrap: anywhere;
     }
-    .status.error { background: #fff0f0; color: #a32121; }
-    .status.success { background: #eaf8ef; color: #176b36; }
-    .controls { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; margin-top: 14px; }
-    button {
-      border: 0; border-radius: 10px; padding: 13px 12px;
-      font-size: 14px; font-weight: 700; cursor: pointer; min-height: 46px;
-    }
-    button:disabled { opacity: .5; cursor: not-allowed; }
-    .primary { background: #173b70; color: white; }
-    .secondary { background: #e8edf5; color: #263247; }
-    .full { width: 100%; margin-top: 10px; }
-    .hint { color: #65738a; font-size: 12px; line-height: 1.5; margin: 14px 0 0; }
-    .result {
-      display: none; margin-top: 14px; padding: 14px; border: 1px solid #b7e1c4;
-      background: #f2fbf5; border-radius: 10px; overflow-wrap: anywhere;
-    }
-    .result strong { display: block; margin-bottom: 6px; }
-    @media (max-width: 380px) {
-      body { padding: 10px; }
-      .panel { padding: 14px; }
-      .controls { grid-template-columns: 1fr; }
+    #status.success { color: #137333; background: #eaf6ed; }
+    #status.error { color: #b42318; background: #fcebea; }
+    .small { margin: 12px 0 0; color: #68758a; font-size: 12px; line-height: 1.5; }
+    @media (max-width: 520px) {
+      body { padding: 12px; }
+      .header { padding: 19px; border-radius: 12px; }
+      .panel { padding: 15px; }
+      .header h1 { font-size: 20px; }
+      .controls button { flex: 1 1 130px; }
     }
   </style>
 </head>
 <body>
-  <main class="app">
+  <main class="wrap">
     <header class="header">
       <h1>Scanner QR KPI IMM BPP</h1>
-      <p>Pemindai presensi untuk laptop, Android, dan iPhone</p>
+      <p>Presensi Check-in dan Check-out</p>
     </header>
 
     <section class="panel">
+      <p class="info">
+        Tekan <strong>Mulai Kamera</strong>, izinkan akses kamera, lalu arahkan kamera
+        ke QR kegiatan. Sistem akan mengenali kegiatan serta jenis presensi secara otomatis.
+        Kamu tidak perlu memilih kegiatan.
+      </p>
+
+      <label for="cameraSelect"><strong>Pilih kamera</strong></label>
+      <select id="cameraSelect" aria-label="Pilih kamera" disabled>
+        <option value="">Otomatis (kamera yang disarankan)</option>
+      </select>
+
       <div id="reader"></div>
-      <div id="status" class="status" role="status" aria-live="polite">
-        Tekan “Mulai Scan” lalu izinkan akses kamera pada browser.
-      </div>
 
       <div class="controls">
-        <button id="startBtn" class="primary" type="button">Mulai Scan</button>
-        <button id="stopBtn" class="secondary" type="button" disabled>Hentikan Kamera</button>
+        <button id="startButton" type="button">Mulai Kamera</button>
+        <button id="stopButton" class="danger" type="button" disabled>Hentikan Kamera</button>
+        <button id="retryButton" class="secondary" type="button" style="display:none">Pindai Ulang</button>
       </div>
 
-      <button id="switchBtn" class="secondary full" type="button" disabled>Ganti Kamera</button>
-
-      <div id="result" class="result">
-        <strong>QR berhasil dibaca</strong>
-        <div id="resultText"></div>
-        <button id="sendBtn" class="primary full" type="button">Kirim Hasil ke Dashboard</button>
+      <div id="status" role="status" aria-live="polite">
+        Siap. Buka scanner dari menu Presensi Saya di Dashboard KPI.
       </div>
 
-      <p class="hint">
-        Pastikan halaman dibuka melalui HTTPS. Jika diminta, pilih Izinkan untuk akses kamera.
-        Pada iPhone, gunakan Safari; pada Android, gunakan Chrome.
+      <p class="small">
+        Halaman ini digunakan untuk membuka kamera saja. Token QR akan dikirim ke Dashboard
+        KPI untuk divalidasi oleh Google Apps Script.
       </p>
     </section>
   </main>
 
   <script>
-    const statusBox = document.getElementById("status");
-    const startBtn = document.getElementById("startBtn");
-    const stopBtn = document.getElementById("stopBtn");
-    const switchBtn = document.getElementById("switchBtn");
-    const resultBox = document.getElementById("result");
-    const resultText = document.getElementById("resultText");
-    const sendBtn = document.getElementById("sendBtn");
+    "use strict";
 
+    const statusEl = document.getElementById("status");
+    const startButton = document.getElementById("startButton");
+    const stopButton = document.getElementById("stopButton");
+    const retryButton = document.getElementById("retryButton");
+    const cameraSelect = document.getElementById("cameraSelect");
+
+    const params = new URLSearchParams(window.location.search);
+    const parentOrigin = params.get("parentOrigin") || "";
     let scanner = null;
-    let cameras = [];
-    let cameraIndex = 0;
-    let isRunning = false;
-    let scannedText = "";
-    let isSending = false;
+    let daftarKamera = [];
+    let kameraAktif = false;
+    let sedangMemproses = false;
 
-    function setStatus(message, type = "") {
-      statusBox.className = "status" + (type ? " " + type : "");
-      statusBox.textContent = message;
+    function setStatus(message, type) {
+      statusEl.textContent = message;
+      statusEl.className = type || "";
     }
 
-    function getReadableError(error) {
-      const name = error && error.name ? error.name : "UnknownError";
-      const message = error && error.message ? error.message : "Browser tidak memberikan keterangan tambahan.";
-      let advice = "Periksa kamera dan izin browser, lalu coba lagi.";
-      if (name === "NotAllowedError" || name === "PermissionDeniedError" || name === "SecurityError") {
-        advice = "Akses kamera ditolak atau dibatasi. Izinkan kamera untuk situs ini dan pastikan halaman menggunakan HTTPS.";
-      } else if (name === "NotFoundError" || name === "DevicesNotFoundError") {
-        advice = "Kamera tidak ditemukan pada perangkat.";
-      } else if (name === "NotReadableError" || name === "TrackStartError" || name === "AbortError") {
-        advice = "Kamera mungkin sedang digunakan aplikasi lain atau tidak dapat dimulai. Tutup aplikasi lain yang memakai kamera.";
-      } else if (name === "OverconstrainedError") {
-        advice = "Pengaturan kamera tidak didukung perangkat. Coba pilih kamera lain jika tersedia.";
-      }
-      return name + " — " + message + " " + advice;
-    }
-
-    async function loadCameras() {
-      if (!window.Html5Qrcode) throw new Error("Library scanner QR belum berhasil dimuat. Periksa koneksi internet lalu muat ulang halaman.");
-      if (!window.isSecureContext) throw new Error("Halaman tidak berjalan dalam konteks aman HTTPS. Buka alamat GitHub Pages yang diawali https://.");
-      cameras = await Html5Qrcode.getCameras();
-      if (!cameras || cameras.length === 0) throw new Error("Browser tidak menemukan kamera pada perangkat ini.");
-      const backIndex = cameras.findIndex(camera => /back|rear|environment|belakang/i.test(camera.label || ""));
-      cameraIndex = backIndex >= 0 ? backIndex : 0;
-      switchBtn.disabled = cameras.length < 2;
-    }
-
-    async function startScanner() {
-      startBtn.disabled = true;
-      resultBox.style.display = "none";
-      scannedText = "";
+    function originBalikValid() {
+      if (!parentOrigin) return false;
       try {
-        if (!navigator.mediaDevices || !navigator.mediaDevices.getUserMedia) {
-          throw new Error("Browser ini tidak menyediakan akses kamera. Gunakan Chrome terbaru atau Safari terbaru melalui HTTPS.");
-        }
-        setStatus("Memeriksa kamera dan meminta izin...");
-        await loadCameras();
-
-        if (!scanner) scanner = new Html5Qrcode("reader", { verbose: false });
-
-        const camera = cameras[cameraIndex];
-        await scanner.start(
-          camera.id,
-          { fps: 10, qrbox: (width, height) => {
-              const side = Math.floor(Math.min(width, height) * 0.72);
-              return { width: side, height: side };
-            }
-          },
-          onScanSuccess,
-          () => {}
-        );
-
-        isRunning = true;
-        stopBtn.disabled = false;
-        startBtn.disabled = true;
-        switchBtn.disabled = cameras.length < 2;
-        setStatus("Kamera aktif. Arahkan QR ke dalam kotak pemindaian.");
+        const parsed = new URL(parentOrigin);
+        return parsed.protocol === "https:" &&
+          parsed.origin === parentOrigin &&
+          parsed.origin !== window.location.origin;
       } catch (error) {
-        isRunning = false;
-        stopBtn.disabled = true;
-        startBtn.disabled = false;
-        setStatus("Kamera tidak dapat dibuka. " + getReadableError(error), "error");
-        if (scanner) {
-          try { await scanner.clear(); } catch (_) {}
-          scanner = null;
-        }
+        return false;
       }
     }
 
-    async function stopScanner() {
-      if (scanner && isRunning) {
-        try { await scanner.stop(); } catch (_) {}
+    async function hentikanKamera() {
+      if (scanner && kameraAktif) {
+        try {
+          await scanner.stop();
+        } catch (error) {
+          // Abaikan jika kamera sudah berhenti.
+        }
       }
       if (scanner) {
-        try { await scanner.clear(); } catch (_) {}
-        scanner = null;
+        try {
+          await scanner.clear();
+        } catch (error) {
+          // Abaikan jika elemen scanner sudah kosong.
+        }
       }
-      isRunning = false;
-      startBtn.disabled = false;
-      stopBtn.disabled = true;
-      switchBtn.disabled = true;
-      setStatus("Kamera dihentikan. Tekan Mulai Scan untuk mencoba lagi.");
+
+      scanner = null;
+      kameraAktif = false;
+      stopButton.disabled = true;
+      startButton.disabled = false;
     }
 
-    async function onScanSuccess(decodedText) {
-      if (!decodedText || scannedText) return;
-      scannedText = decodedText;
-      if (scanner && isRunning) {
-        try { await scanner.stop(); } catch (_) {}
+    async function isiPilihanKamera() {
+      try {
+        daftarKamera = await Html5Qrcode.getCameras();
+        cameraSelect.innerHTML = '<option value="">Otomatis (kamera yang disarankan)</option>';
+
+        daftarKamera.forEach(function(kamera, index) {
+          const option = document.createElement("option");
+          option.value = kamera.id;
+          option.textContent = kamera.label || ("Kamera " + (index + 1));
+          cameraSelect.appendChild(option);
+        });
+
+        cameraSelect.disabled = daftarKamera.length < 2;
+      } catch (error) {
+        // Kamera sudah aktif; pilihan manual hanya fitur tambahan.
+        cameraSelect.disabled = true;
       }
-      isRunning = false;
-      startBtn.disabled = false;
-      stopBtn.disabled = true;
-      switchBtn.disabled = true;
-      resultText.textContent = decodedText;
-      resultBox.style.display = "block";
-      setStatus("QR berhasil dibaca. Periksa hasilnya, lalu kirim ke Dashboard.", "success");
     }
 
-    async function switchCamera() {
-      if (cameras.length < 2) return;
-      const wasRunning = isRunning;
-      if (wasRunning && scanner) {
-        try { await scanner.stop(); } catch (_) {}
-        try { await scanner.clear(); } catch (_) {}
-        scanner = null;
-        isRunning = false;
-      }
-      cameraIndex = (cameraIndex + 1) % cameras.length;
-      if (wasRunning) await startScanner();
-      else setStatus("Kamera dipilih: " + (cameras[cameraIndex].label || "Kamera " + (cameraIndex + 1)));
-    }
+    async function mulaiKamera() {
+      if (kameraAktif || sedangMemproses) return;
 
-    function sendResultToDashboard() {
-      if (!scannedText || isSending) return;
-      if (!window.opener || window.opener.closed) {
-        setStatus("Dashboard asal tidak ditemukan. Buka scanner melalui tombol Mulai Scan QR di Dashboard KPI, bukan dari alamat langsung.", "error");
+      if (typeof Html5Qrcode === "undefined") {
+        setStatus("Library pemindai QR belum termuat. Periksa koneksi internet.", "error");
+        retryButton.style.display = "inline-block";
         return;
       }
-      isSending = true;
-      sendBtn.disabled = true;
-      const message = {
-        type: "KPI_IMM_BPP_QR_SCANNED",
-        payload: scannedText
-      };
+
+      if (!window.isSecureContext ||
+          !navigator.mediaDevices ||
+          typeof navigator.mediaDevices.getUserMedia !== "function") {
+        setStatus("Kamera membutuhkan halaman HTTPS dan browser yang mendukung akses kamera.", "error");
+        retryButton.style.display = "inline-block";
+        return;
+      }
+
+      startButton.disabled = true;
+      retryButton.style.display = "none";
+      setStatus("Meminta izin kamera dan menyiapkan pemindai...", "");
+
+      const konfigurasiKamera = cameraSelect.value || { facingMode: "environment" };
+
       try {
-        const targetOrigin = document.referrer ? new URL(document.referrer).origin : "*";
-        window.opener.postMessage(message, targetOrigin);
-        setStatus("Hasil QR dikirim ke Dashboard. Jika Dashboard belum merespons, kembali ke tab Dashboard.", "success");
-        setTimeout(() => window.close(), 700);
+        scanner = new Html5Qrcode("reader", { verbose: false });
+        await scanner.start(
+          konfigurasiKamera,
+          {
+            fps: 10,
+            qrbox: function(viewWidth, viewHeight) {
+              const sisi = Math.max(170, Math.min(280, Math.floor(Math.min(viewWidth, viewHeight) * 0.72)));
+              return { width: sisi, height: sisi };
+            },
+            aspectRatio: 1.0
+          },
+          hasilScan,
+          function() {
+            // Tidak semua frame berisi QR; abaikan.
+          }
+        );
+
+        kameraAktif = true;
+        stopButton.disabled = false;
+        startButton.disabled = true;
+        setStatus("Kamera aktif. Arahkan QR ke dalam kotak pemindaian.", "success");
+        await isiPilihanKamera();
       } catch (error) {
-        isSending = false;
-        sendBtn.disabled = false;
-        setStatus("Gagal mengirim hasil ke Dashboard: " + (error.message || error), "error");
+        await hentikanKamera();
+        const detail = error && error.message ? error.message : String(error);
+        setStatus("Kamera tidak dapat dibuka. " + detail, "error");
+        retryButton.style.display = "inline-block";
       }
     }
 
-    startBtn.addEventListener("click", startScanner);
-    stopBtn.addEventListener("click", stopScanner);
-    switchBtn.addEventListener("click", switchCamera);
-    sendBtn.addEventListener("click", sendResultToDashboard);
+    async function hasilScan(teksQR) {
+      if (sedangMemproses) return;
+      sedangMemproses = true;
 
-    window.addEventListener("beforeunload", () => {
-      if (scanner && isRunning) scanner.stop().catch(() => {});
+      let qr;
+      try {
+        qr = JSON.parse(String(teksQR || ""));
+      } catch (error) {
+        sedangMemproses = false;
+        setStatus("QR terbaca, tetapi bukan QR presensi KPI IMM BPP.", "error");
+        return;
+      }
+
+      if (!qr || !qr.idSesi || !qr.token) {
+        sedangMemproses = false;
+        setStatus("QR tidak memiliki ID sesi atau token presensi.", "error");
+        return;
+      }
+
+      await hentikanKamera();
+
+      if (!window.opener || window.opener.closed) {
+        sedangMemproses = false;
+        setStatus(
+          "QR berhasil dibaca, tetapi halaman ini tidak dibuka dari Dashboard KPI. Kembali ke Dashboard dan buka menu Presensi Saya.",
+          "error"
+        );
+        retryButton.style.display = "inline-block";
+        return;
+      }
+
+      if (!originBalikValid()) {
+        sedangMemproses = false;
+        setStatus(
+          "Alamat asal Dashboard tidak valid. Tutup halaman ini dan buka scanner dari Dashboard KPI.",
+          "error"
+        );
+        return;
+      }
+
+      try {
+        window.opener.postMessage(
+          {
+            source: "KPI_IMM_BPP_SCANNER",
+            type: "KPI_QR_SCANNED",
+            qrText: String(teksQR)
+          },
+          parentOrigin
+        );
+
+        setStatus(
+          "QR berhasil dikirim ke Dashboard. Kembali ke tab Dashboard untuk melihat hasil presensi.",
+          "success"
+        );
+
+        startButton.style.display = "none";
+        retryButton.style.display = "none";
+        stopButton.disabled = true;
+
+        window.setTimeout(function() {
+          try { window.close(); } catch (error) {}
+        }, 900);
+      } catch (error) {
+        sedangMemproses = false;
+        setStatus("Gagal mengirim hasil QR ke Dashboard. Buka kembali scanner dari Dashboard.", "error");
+        retryButton.style.display = "inline-block";
+      }
+    }
+
+    startButton.addEventListener("click", mulaiKamera);
+    stopButton.addEventListener("click", async function() {
+      await hentikanKamera();
+      setStatus("Kamera dihentikan.", "");
     });
+    retryButton.addEventListener("click", async function() {
+      sedangMemproses = false;
+      await hentikanKamera();
+      startButton.style.display = "inline-block";
+      await mulaiKamera();
+    });
+    cameraSelect.addEventListener("change", async function() {
+      if (kameraAktif) {
+        await hentikanKamera();
+        await mulaiKamera();
+      }
+    });
+
+    if (!window.opener) {
+      setStatus(
+        "Halaman scanner dapat dibuka, tetapi untuk mengirim presensi kamu harus membukanya melalui menu Presensi Saya di Dashboard KPI.",
+        ""
+      );
+    }
   </script>
 </body>
 </html>
